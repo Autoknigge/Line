@@ -40,6 +40,7 @@ class MainActivity : AppCompatActivity() {
     private val main = Handler(Looper.getMainLooper())
     private lateinit var prefs: android.content.SharedPreferences
     private lateinit var adManager: AdManager
+    private lateinit var nativeSlot: LinearLayout
 
     // Einrichtung
     private val kinds = arrayOf(Kind.HUMAN, Kind.COMPUTER)
@@ -139,7 +140,7 @@ class MainActivity : AppCompatActivity() {
             clickId = it.load(this, R.raw.click, 1)
         }
         showSetup()
-        showIntro { adManager.start() }
+        showIntro { adManager.start(); adManager.loadNative(nativeSlot, GOLD, TEXT, Color.parseColor("#1A2C20")) }
     }
 
     private fun text(t: String, size: Float, color: Int, bold: Boolean = false): TextView = TextView(this).apply {
@@ -388,6 +389,8 @@ class MainActivity : AppCompatActivity() {
         col.addView(darkButton("🎵  Musik", R.drawable.bg_tile_brown) { showMusic() }, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(14) })
         col.addView(darkButton("Spielregeln", R.drawable.bg_tile_olive) { showRules() }, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(10) })
 
+        nativeSlot = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        col.addView(nativeSlot, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(18) })
         col.addView(View(this), LinearLayout.LayoutParams(MATCH, 0, 1f))
         col.addView(link("Eine Idee von autoknigge.de", URL_HOME), LinearLayout.LayoutParams(WRAP, WRAP).apply {
             gravity = Gravity.CENTER_HORIZONTAL
