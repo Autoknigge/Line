@@ -740,9 +740,9 @@ class MainActivity : AppCompatActivity() {
             .setTitle(title)
             .setMessage(msg)
             .setCancelable(false)
-            .setPositiveButton("Noch eine Runde") { _, _ -> newRound(true) }
+            .setPositiveButton("Noch eine Runde") { _, _ -> AdManager.showInter(this) { newRound(true) } }
             .setNegativeButton("Brett ansehen", null)
-            .setNeutralButton("Zum Menü") { _, _ -> leaveToMenu() }
+            .setNeutralButton("Zum Menü") { _, _ -> AdManager.showInter(this) { leaveToMenu() } }
             .show()
     }
 
